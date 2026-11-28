@@ -7,7 +7,9 @@
 
 ----Compilación-----
 
+```
 dotnet build
+```
 
 Avance del proyecto
 - Fase 1
@@ -16,11 +18,11 @@ Suma, Resta, Multiplicacion, Division y Potencia
 aplicando herencia, abstracción y polimorfismo.
 
 
-- Fase 2 (RPN): Implementación de IRpnService y RpnService usando Stack<double>
+- Fase 2 (RPN): Implementación de IRpnService y RpnService usando Stack<decimal>
 para evaluar expresiones en notación polaca inversa e ir guardando el estado de la pila paso a paso.
 
 
-- Fase 3 : Creación de las entidades Operacion y PasoOperacion, 
+- Fase 3 : Creación de las entidades OperacionEntity y PasoEntity, 
 configuración de CalculadoraDbContext y OperacionService
 con Entity Framework Core y SQLite, más la migración inicial.
 
@@ -30,9 +32,9 @@ con los endpoints de evaluación, historial y operadores, junto con Scalar para 
 
 Estructura de carpetas creadas y que contiene cada una
 - Operators: Interfaz IOperador, clase abstracta OperadorBase y operadores aritméticos.
-- Services: Lógica de evaluación RPN y servicio para guardar/consultar el historial.
-- Entities: Entidades Operacion y PasoOperacion.
-- Database: Contexto CalculadoraDbContext para EF Core.
+- Service: Lógica de evaluación RPN y servicio para guardar/consultar el historial.
+- Entities: Entidades OperacionEntity y PasoEntity.
+- DataBase: Contexto CalculadoraDbContext para EF Core.
 - Migrations: Migraciones de la base de datos SQLite.
 - Dtos: DTOs de entrada, salida y ResponseDto.
 - Mappers: CalculadoraMapper para convertir entidades a DTOs.
@@ -40,16 +42,29 @@ Estructura de carpetas creadas y que contiene cada una
 
 Compilación, migraciones y ejecución
 Entrar a la carpeta del proyecto:
+```
 cd CalculadoraRpn.API
+```
 
 Compilar:
+```
 dotnet build
+```
 
 Crear o actualizar la base de datos SQLite:
+```
 dotnet ef database update
+```
 
 Correr el proyecto:
+```
 dotnet run
+```
+
+Probar en Scalar:
+```
+http://localhost:5193/scalar
+```
 
 Endpoints de la API
 - POST /api/calculadora/evaluar -> Evalúa una expresión RPN y la guarda con sus pasos en SQLite.
@@ -60,13 +75,16 @@ Endpoints de la API
 
 Ejemplo de petición (POST /api/calculadora/evaluar)
 Body:
+```json
 {
   "expresion": "3 4 + 2 *"
 }
+```
 
 Respuesta (200 OK):
+```json
 {
-  "status": 200,
+  "status": true,
   "message": "Expresión RPN evaluada correctamente.",
   "data": {
     "id": "40f1b12d-3186-4625-806a-62720f4645e5",
@@ -104,3 +122,4 @@ Respuesta (200 OK):
     ]
   }
 }
+```
