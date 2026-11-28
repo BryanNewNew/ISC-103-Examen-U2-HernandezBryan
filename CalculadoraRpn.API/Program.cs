@@ -1,6 +1,8 @@
 using CalculadoraRpn.API.Database;
+using CalculadoraRpn.API.Dtos;
 using CalculadoraRpn.API.Operators;
 using CalculadoraRpn.API.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -8,7 +10,27 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddOpenApi();
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(options =>
+    {
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            var errores = context.ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => string.IsNullOrWhiteSpace(e.ErrorMessage) ? "Datos de entrada inválidos." : e.ErrorMessage)
+                .ToList();
+
+            var response = new ResponseDto<object>
+            {
+                Status = false,
+                Message = string.Join(" | ", errores),
+                Data = null,
+                StatusCode = StatusCodes.Status400BadRequest
+            };
+
+            return new BadRequestObjectResult(response);
+        };
+    });
 
 //Conexion a la base de datos
 builder.Services.AddDbContext<CalculadoraDbContext>(options =>

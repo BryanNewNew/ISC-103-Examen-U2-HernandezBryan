@@ -29,7 +29,7 @@ public class CalculadoraController : ControllerBase
         {
             var errorResponse = new ResponseDto<OperacionDetalleDto>
             {
-                Status = StatusCodes.Status400BadRequest,
+                Status = false,
                 Message = operacion.MensajeError ?? "La expresión RPN es inválida.",
                 Data = detalleDto
             };
@@ -39,7 +39,7 @@ public class CalculadoraController : ControllerBase
 
         var okResponse = new ResponseDto<OperacionDetalleDto>
         {
-            Status = StatusCodes.Status200OK,
+            Status = true,
             Message = "Expresión RPN evaluada correctamente.",
             Data = detalleDto
         };
@@ -55,7 +55,7 @@ public class CalculadoraController : ControllerBase
 
         var response = new ResponseDto<IEnumerable<OperacionHistorialDto>>
         {
-            Status = StatusCodes.Status200OK,
+            Status = true,
             Message = "Historial de operaciones obtenido correctamente.",
             Data = historialDtos
         };
@@ -72,7 +72,7 @@ public class CalculadoraController : ControllerBase
         {
             var notFoundResponse = new ResponseDto<OperacionDetalleDto>
             {
-                Status = StatusCodes.Status404NotFound,
+                Status = false,
                 Message = $"No se encontró la operación con id '{id}'.",
                 Data = null
             };
@@ -82,7 +82,7 @@ public class CalculadoraController : ControllerBase
 
         var response = new ResponseDto<OperacionDetalleDto>
         {
-            Status = StatusCodes.Status200OK,
+            Status = true,
             Message = "Operación obtenida correctamente.",
             Data = CalculadoraMapper.ToDetalleDto(operacion)
         };
@@ -99,7 +99,7 @@ public class CalculadoraController : ControllerBase
         {
             var notFoundResponse = new ResponseDto<object>
             {
-                Status = StatusCodes.Status404NotFound,
+                Status = false,
                 Message = $"No se encontró la operación con id '{id}' para eliminar.",
                 Data = null
             };
@@ -109,7 +109,7 @@ public class CalculadoraController : ControllerBase
 
         var response = new ResponseDto<object>
         {
-            Status = StatusCodes.Status200OK,
+            Status = true,
             Message = "Operación eliminada correctamente.",
             Data = null
         };
@@ -127,7 +127,7 @@ public class CalculadoraController : ControllerBase
 
         var response = new ResponseDto<IEnumerable<OperadorDto>>
         {
-            Status = StatusCodes.Status200OK,
+            Status = true,
             Message = "Operadores soportados obtenidos correctamente.",
             Data = operadores
         };
