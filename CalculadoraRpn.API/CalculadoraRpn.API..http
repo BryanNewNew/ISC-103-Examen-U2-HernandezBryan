@@ -1,0 +1,6 @@
+@CalculadoraRpn.API__HostAddress = http://localhost:5193
+
+GET {{CalculadoraRpn.API__HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
