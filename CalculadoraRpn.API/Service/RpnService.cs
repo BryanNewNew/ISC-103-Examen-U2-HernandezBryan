@@ -45,7 +45,7 @@ public class RpnService : IRpnService
 
             if (decimal.TryParse(
                 token,
-                NumberStyles.Number,
+                NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
                 CultureInfo.InvariantCulture,
                 out decimal numero))
             {
