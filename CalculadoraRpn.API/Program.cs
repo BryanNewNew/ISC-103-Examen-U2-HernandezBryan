@@ -1,3 +1,5 @@
+using CalculadoraRpn.API.Operators;
+using CalculadoraRpn.API.Services;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +7,17 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
+
+// Operadores registrados de forma polimórfica como IOperador
+builder.Services.AddSingleton<IOperador, Suma>();
+builder.Services.AddSingleton<IOperador, Resta>();
+builder.Services.AddSingleton<IOperador, Multiplicacion>();
+builder.Services.AddSingleton<IOperador, Division>();
+builder.Services.AddSingleton<IOperador, Potencia>();
+
+// IRpnService se registra como Scoped para mantener un estado limpio por petición HTTP
+// y alinearse con el ciclo de vida de los servicios que se inyectarán después junto al DbContext.
+builder.Services.AddScoped<IRpnService, RpnService>();
 
 
 var app = builder.Build();
